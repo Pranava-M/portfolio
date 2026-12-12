@@ -1,5 +1,5 @@
-import { PROJECTS, PAGE_SIZE } from './data.js';
-import { esc, reveal, navMenu, visual } from './shared.js';
+import { PROJECTS, PAGE_SIZE, GITHUB_USER, GITHUB_SKIP } from './data.js';
+import { esc, reveal, navMenu, visual, withGitHub } from './shared.js';
 
 /* ------------------------------------------------------------------
    The archive is built to stay usable at a hundred projects:
@@ -16,16 +16,19 @@ $('#year').textContent = new Date().getFullYear();
 navMenu();
 
 /* newest first, featured work breaking ties */
-const all = [...PROJECTS].sort((a, b) =>
+const order = list => [...list].sort((a, b) =>
   (b.year || '').localeCompare(a.year || '') || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+let all = order(PROJECTS);
 
 /* the filter chips are whichever technologies are used most */
-const tally = {};
-all.forEach(p => p.tech.forEach(t => { tally[t] = (tally[t] || 0) + 1; }));
-const top = Object.entries(tally).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([t]) => t);
-
-filters.innerHTML = ['All', ...top].map(t =>
-  `<button type="button" data-tech="${esc(t)}">${esc(t)}</button>`).join('');
+function drawFilters() {
+  const tally = {};
+  all.forEach(p => p.tech.forEach(t => { tally[t] = (tally[t] || 0) + 1; }));
+  const top = Object.entries(tally).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([t]) => t);
+  filters.innerHTML = ['All', ...top].map(t =>
+    `<button type="button" data-tech="${esc(t)}">${esc(t)}</button>`).join('');
+}
+drawFilters();
 
 const state = { q: '', tech: 'All', page: 1 };
 
@@ -70,7 +73,7 @@ function card(p) {
       <div class="card__body">
         <div class="card__top">
           <h3><a href="${esc(link)}"${ext}>${mark(p.name)}</a></h3>
-          <span class="card__year">${esc(p.year)}</span>
+          <span class="card__year">${p.live ? 'New \u00b7 ' : ''}${esc(p.year)}</span>
         </div>
         <p class="card__tag">${mark(p.tagline)}</p>
         <ul class="chips">${p.tech.map(t =>
@@ -147,3 +150,11 @@ addEventListener('keydown', e => {
 readURL();
 render();
 reveal();
+
+/* repositories published since the site was last edited arrive from GitHub */
+withGitHub(PROJECTS, GITHUB_USER, GITHUB_SKIP).then(list => {
+  if (list.length === all.length) return;
+  all = order(list);
+  drawFilters();
+  render();
+});

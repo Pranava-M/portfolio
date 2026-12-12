@@ -1,7 +1,8 @@
-import { ME, STATS, PROJECTS, SKILLS, EXPERIENCE, CERTS, EDUCATION, STUDIES, WEB3FORMS_KEY }
+import { ME, STATS, PROJECTS, SKILLS, EXPERIENCE, CERTS, EDUCATION, STUDIES, WEB3FORMS_KEY, GITHUB_USER, GITHUB_SKIP }
   from './data.js';
 
-import { visual } from './shared.js';
+import { visual, themeSwitch, withGitHub } from './shared.js';
+themeSwitch();
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,12 +12,23 @@ const esc = (v = '') => String(v).replace(/[&<>"']/g,
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-$('#headline').textContent = ME.headline;
+/* The headline arrives word by word, once, as the page opens. */
+{
+  const words = ME.headline.split(' ');
+  $('#headline').innerHTML = words.map((w, i) =>
+    `<span class="w${i >= words.length - 1 ? ' hl' : ''}" style="animation-delay:${120 + i * 70}ms">${esc(w)}</span>`).join(' ');
+}
 $('#heroSub').textContent = ME.sub;
 $('#year').textContent = new Date().getFullYear();
 
-$('#stats').innerHTML = STATS
-  .map(s => `<li><b>${esc(s.n === 'PROJECTS' ? PROJECTS.length : s.n)}</b><span>${esc(s.label)}</span></li>`).join('');
+function drawStats(count) {
+  $('#stats').innerHTML = STATS
+    .map(s => `<li><b>${esc(s.n === 'PROJECTS' ? count : s.n)}</b><span>${esc(s.label)}</span></li>`).join('');
+  const total = $('#projectTotal');
+  if (total) total.textContent = count;
+}
+drawStats(PROJECTS.length);
+withGitHub(PROJECTS, GITHUB_USER, GITHUB_SKIP).then(all => drawStats(all.length));
 
 const SECTIONS = [
   ['about', 'About'], ['work', 'Work'], ['studies', 'Case studies'],
@@ -45,8 +57,6 @@ $('#featured').innerHTML = PROJECTS.filter(p => p.featured).map(p => `
   </article>`).join('');
 
 /* ---------------------------------------------------- archive door */
-const total = $('#projectTotal');
-if (total) total.textContent = PROJECTS.length;
 
 /* ---------------------------------------------------- case studies */
 $('#studyList').innerHTML = STUDIES.map((s, i) => `

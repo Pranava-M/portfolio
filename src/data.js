@@ -221,6 +221,11 @@ export const STUDIES = [
     body: 'Patients, doctors and administrators all touch the same records. Modelling that with objects rather than screens, and keeping the roles genuinely apart.' }
 ];
 
+/* GitHub account the site reads new repositories from, and repositories
+   that should never appear as projects (profile, this site, exercises). */
+export const GITHUB_USER = 'Pranava-M';
+export const GITHUB_SKIP = ['Pranava-M', 'portfolio', 'HTML-basic-', 'nitrostack'];
+
 /* Projects page shows this many per page before paging. */
 export const PAGE_SIZE = 12;
 

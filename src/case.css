@@ -15,13 +15,13 @@ body.case{background:var(--paper);color:var(--ink)}
 .doc a{color:var(--accent)}
 
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;
-  background:var(--line);border:1px solid var(--line);margin:0 0 2.4rem}
-.facts div{background:#fff;padding:.85rem 1rem}
+  background:var(--line);border:1px solid var(--line);margin:0 0 2.4rem;border-radius:var(--r);overflow:hidden}
+.facts div{background:var(--surface);padding:.85rem 1rem}
 .facts dt{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
 .facts dd{margin:0;font-size:.88rem;line-height:1.4;color:var(--ink)}
 
 .diagram{margin:1.6rem 0 2rem;padding:0}
-.diagram svg{width:100%;height:auto;background:#fff;border:1px solid var(--line)}
+.diagram svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
 .diagram figcaption{margin-top:.7rem;font-size:.82rem;color:var(--muted)}
 
 .results{width:100%;border-collapse:collapse;margin:1.2rem 0 1.4rem;font-size:.9rem}
