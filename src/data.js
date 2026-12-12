@@ -97,6 +97,12 @@ export const PROJECTS = [
     study: 'case-expos.html'
   },
 
+  { name: 'Live Campus', tagline: 'Live crowd levels for campus spaces from CCTV people counts; only the number ever leaves the camera',
+    tech: ['Spring Boot', 'WebSockets', 'React', 'TypeScript', 'YOLO', 'OpenCV'], year: '2026',
+    img: '', repo: 'https://github.com/Pranava-M/live-campus' },
+  { name: 'STM32 Audio Spectrum Analyzer', tagline: 'Real-time 512-point FFT on a microcontroller, drawn as 32 bars and streamed over Bluetooth',
+    tech: ['C', 'STM32', 'CMSIS', 'Keil \u00b5Vision'], year: '2026',
+    img: '', repo: 'https://github.com/Pranava-M/Real-Time-Audio-Spectrum-Analyzer' },
   { name: 'Consensus Explorer', tagline: 'Nine blockchain consensus algorithms, compared side by side',
     tech: ['Next.js 15', 'React 19', 'TypeScript', 'Three.js'], year: '2026',
     img: 'p-consensus.jpg', repo: 'https://github.com/Pranava-M/consensus-Algorithms-Blockchain1' },
@@ -119,9 +125,27 @@ export const PROJECTS = [
   { name: 'DSA Hand Gesture Game Hub', tagline: 'BFS, DFS, QuickSort and Sudoku backtracking, played with hand gestures',
     tech: ['Python', 'OpenCV', 'MediaPipe', 'Flask'], year: '2025',
     img: '', repo: 'https://github.com/Pranava-M/DSA-Hand-Gesture-Game-Hub' },
+  { name: 'Cinematic Portfolio', tagline: 'An earlier five-scene portfolio, written from scratch with no framework or build step',
+    tech: ['JavaScript', 'HTML', 'CSS'], year: '2026',
+    img: '', repo: 'https://github.com/Pranava-M/portfolio_advance' },
+  { name: 'Flood-It Pro', tagline: 'Team project: Java Swing puzzle with BFS flood fill, divide-and-conquer analysis and a greedy bot',
+    tech: ['Java', 'Swing', 'BFS', 'Greedy'], year: '2026',
+    img: '', repo: 'https://github.com/s79924696-u/Flood-D-C' },
+  { name: 'Network Monitor Pro', tagline: 'Team project: real-time network monitor with packet capture, connection manager and health score',
+    tech: ['Python', 'Tkinter', 'Networking'], year: '2026',
+    img: '', repo: 'https://github.com/poke-Hack/network-analyzier' },
+  { name: 'DriveMate', tagline: 'Team project: React rewrite of a ride-sharing and driver-hire website',
+    tech: ['React', 'Tailwind CSS', 'Vite'], year: '2026',
+    img: '', repo: 'https://github.com/karthik-769/drive-mate' },
+  { name: 'Momentum', tagline: 'Team project: single-file habit and goal tracker with dashboard, journal and calendar',
+    tech: ['JavaScript', 'HTML', 'CSS'], year: '2026',
+    img: '', repo: 'https://github.com/poke-Hack/planner' },
   { name: 'Flood-It Solvers', tagline: 'Four algorithms racing on one board',
     tech: ['Java', 'BFS', 'Dynamic Programming'], year: '2025',
-    img: '', repo: 'https://github.com/Pranava-M/DSA-and-DAA' }
+    img: '', repo: 'https://github.com/Pranava-M/DSA-and-DAA' },
+  { name: 'Python Projects', tagline: 'Early Python programs: a 2048 game, a dice game, and hospital and movie-booking systems',
+    tech: ['Python'], year: '2025',
+    img: '', repo: 'https://github.com/Pranava-M/Python-Projects' }
 ];
 
 export const SKILLS = [

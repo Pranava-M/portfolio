@@ -1,6 +1,6 @@
 # Pranav Machireddy — portfolio
 
-**Live:** https://professionalport1.netlify.app
+**Live:** https://pranav-machireddy.netlify.app
 
 My recruiter-facing portfolio: projects, case studies, skills, experience and contact.
 Hand-written HTML, CSS and JavaScript modules, with no framework and no build step.
@@ -67,5 +67,5 @@ is disabled automatically under `prefers-reduced-motion`.
 ## Deploying
 
 The canonical URL and social-preview tags in `index.html` point at
-https://professionalport1.netlify.app. If the site moves to a custom domain,
+https://pranav-machireddy.netlify.app. If the site moves to a custom domain,
 update those three URLs so share cards keep their image.
