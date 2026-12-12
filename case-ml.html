@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting gig driver earnings — case study | Pranav Machireddy</title>
+<meta name="description" content="Ten algorithms on a gig-worker cab dataset: predicting earnings, and predicting whether a ride completes.">
+<meta name="theme-color" content="#faf8f5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/case.css">
+</head>
+<body class="case" data-study="ml">
+<div class="progress" id="progress" aria-hidden="true"><span></span></div>
+<a class="skip" href="#article">Skip to the write-up</a>
+
+<header class="nav is-stuck" id="nav">
+  <a class="nav__mark" href="index.html">
+    <span>Pranav Machireddy</span>
+    <small>Case study</small>
+  </a>
+  <nav aria-label="Pages">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="case-studies.html" aria-current="true">Case studies</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="nav__cta" href="projects.html">All projects</a>
+  <button class="nav__burger" id="burger" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<header class="study-hero">
+  <div class="study-hero__inner">
+    <a class="crumb reveal" href="case-studies.html">&larr; All case studies</a>
+    <p class="eyebrow reveal">Case study &middot; 2026 &middot; in progress</p>
+    <h1 class="reveal">Predicting gig driver earnings</h1>
+    <p class="study-hero__lead reveal">Two questions on the same dataset: how much will a driver earn
+       from a ride, and will the ride complete at all? One is a regression problem, the
+       other classification, and they need different models, different metrics and
+       different definitions of &ldquo;wrong&rdquo;.</p>
+    <dl class="facts reveal">
+      <div><dt>Role</dt><dd>Built it end to end</dd></div>
+      <div><dt>Year</dt><dd>2026 &middot; capstone, review 1</dd></div>
+      <div><dt>Stack</dt><dd>Python, pandas, scikit-learn, seaborn, matplotlib, SciPy</dd></div>
+      <div><dt>Status</dt><dd>Academic &mdash; not deployed</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="study-body">
+  <aside class="toc" aria-label="On this page">
+    <p class="toc__h">On this page</p>
+    <ol id="toc"></ol>
+  </aside>
+  <article class="doc" id="article">
+
+
+    <section class="reveal" id="why-this-dataset">
+      <h2>Why this dataset</h2>
+      <p>It's the same population as <a href="case-vericred.html">VeriCred</a>. That
+         project argued gig workers' platform history is a better signal of reliability
+         than their formal credit record; this one actually tests whether that history
+         predicts anything. If earnings and completion can't be predicted from work
+         history, the premise underneath VeriCred is weaker than it looks.</p>
+    </section>
+
+    <section class="reveal" id="how-it-s-structured">
+      <h2>How it's structured</h2>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 860 270" role="img" aria-labelledby="dM">
+          <title id="dM">The dataset is audited and explored, cleaned and encoded, then
+            split into a regression track predicting earnings and a classification
+            track predicting ride status.</title>
+          <defs>
+            <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6"
+                    markerHeight="6" orient="auto">
+              <path d="M0 0 L10 5 L0 10 z" fill="#b4471f"/>
+            </marker>
+          </defs>
+          <g font-family="'Space Grotesk',sans-serif" font-size="11.5" fill="#15171b">
+            <rect x="10" y="100" width="150" height="64" rx="2" fill="#ffffff" stroke="#cfc5b8"/>
+            <text x="26" y="128">Audit &amp; EDA</text>
+            <text x="26" y="147" fill="#5f6672" font-size="10">distributions, correlation</text>
+
+            <rect x="200" y="100" width="160" height="64" rx="2" fill="#ffffff" stroke="#cfc5b8"/>
+            <text x="216" y="128">Clean &amp; encode</text>
+            <text x="216" y="147" fill="#5f6672" font-size="10">scale, split</text>
+
+            <rect x="420" y="24" width="200" height="64" rx="2" fill="#ffffff" stroke="#b4471f"/>
+            <text x="436" y="52">Regression</text>
+            <text x="436" y="71" fill="#5f6672" font-size="10">target: earnings &middot; R&sup2;</text>
+
+            <rect x="420" y="176" width="200" height="64" rx="2" fill="#ffffff" stroke="#2f6f8f"/>
+            <text x="436" y="204">Classification</text>
+            <text x="436" y="223" fill="#5f6672" font-size="10">target: status &middot; F1, ROC-AUC</text>
+
+            <rect x="668" y="100" width="180" height="64" rx="2" fill="#ffffff" stroke="#cfc5b8"/>
+            <text x="684" y="128">Tune the best two</text>
+            <text x="684" y="147" fill="#5f6672" font-size="10">GridSearchCV, 5-fold</text>
+
+            <line x1="162" y1="132" x2="196" y2="132" stroke="#b4471f" marker-end="url(#am)"/>
+            <line x1="362" y1="124" x2="416" y2="66"  stroke="#b4471f" marker-end="url(#am)"/>
+            <line x1="362" y1="140" x2="416" y2="200" stroke="#2f6f8f" marker-end="url(#am)"/>
+            <line x1="622" y1="66"  x2="664" y2="122" stroke="#cfc5b8" marker-end="url(#am)"/>
+            <line x1="622" y1="200" x2="664" y2="144" stroke="#cfc5b8" marker-end="url(#am)"/>
+          </g>
+        </svg>
+        <figcaption>One dataset, two tracks, and only the best performers get tuned.</figcaption>
+      </figure>
+
+      <h3>The regression track</h3>
+      <p>Target is <em>earnings</em>, restricted to completed rides &mdash; a cancelled
+         ride has no earnings to predict, so leaving those rows in would teach the model
+         to predict zeros. Five algorithms compared: Linear Regression, Ridge, Lasso,
+         Decision Tree, SVR and K-Nearest Neighbours, scored on R&sup2; and mean squared
+         error, then residuals and predicted-versus-actual plotted to see <em>where</em>
+         each one is wrong rather than just how often.</p>
+
+      <h3>The classification track</h3>
+      <p>Target is <em>status</em> &mdash; does the ride complete. Logistic Regression,
+         Decision Tree, SVC, KNN and ensembles, with a confusion matrix for each. Accuracy
+         alone is misleading here: if most rides complete, a model that predicts
+         &ldquo;completed&rdquo; every time scores well and is useless. F1 and ROC-AUC
+         are the honest measures, which is why the notebook reports those.</p>
+
+      <h3>Tuning only the finalists</h3>
+      <p>GridSearchCV runs on the best two models rather than all of them, with 5-fold
+         cross-validation. Tuning everything wastes compute on models already ruled out,
+         and cross-validation guards against a lucky train/test split flattering one
+         result.</p>
+    </section>
+
+    <section class="reveal" id="what-the-regression-found">
+      <h2>What the regression found</h2>
+      <p>Ten models, scored on R&sup2;, RMSE and MAE. The top of the table:</p>
+      <table class="results">
+        <thead><tr><th>Model</th><th>R&sup2;</th><th>RMSE</th><th>MAE</th></tr></thead>
+        <tbody>
+          <tr><td>Polynomial Regression (deg 2)</td><td>0.9315</td><td>18.61</td><td>14.33</td></tr>
+          <tr><td>Gradient Boosting</td><td>0.9309</td><td>18.69</td><td>14.30</td></tr>
+          <tr><td>Lasso</td><td>0.9263</td><td>19.31</td><td>15.24</td></tr>
+          <tr><td>Linear Regression</td><td>0.9259</td><td>19.36</td><td>15.29</td></tr>
+          <tr><td>K-Nearest Neighbours</td><td>0.8612</td><td>26.49</td><td>20.75</td></tr>
+        </tbody>
+      </table>
+      <p>The interesting part isn&rsquo;t the winner, it&rsquo;s the gap. Plain linear
+         regression scores 0.9259; gradient boosting, which can model arbitrary
+         non-linear structure, reaches 0.9309. Five thousandths of R&sup2; separates the
+         simplest model from one of the most flexible.</p>
+      <p>That says the relationship between the features and earnings is close to
+         linear, and there isn&rsquo;t much hidden structure left for a heavier model to
+         find. Cross-validation agreed &mdash; gradient boosting at 0.9322 &plusmn;
+         0.0033 over five folds &mdash; and GridSearchCV moved it from 0.930923 to
+         0.931031. A tuning run that buys you 0.0001 is telling you the ceiling is the
+         data, not the model.</p>
+    </section>
+
+    <section class="reveal" id="what-the-classification-found-and-why-it-matters-more">
+      <h2>What the classification found, and why it matters more</h2>
+      <table class="results">
+        <thead><tr><th>Model</th><th>Accuracy</th><th>F1</th><th>ROC-AUC</th></tr></thead>
+        <tbody>
+          <tr><td>Logistic Regression</td><td>0.9432</td><td>0.9157</td><td>0.5246</td></tr>
+          <tr><td>Gaussian Naive Bayes</td><td>0.9432</td><td>0.9157</td><td>0.5210</td></tr>
+          <tr><td>Support Vector Machine</td><td>0.9432</td><td>0.9157</td><td>0.5468</td></tr>
+          <tr><td>K-Nearest Neighbours</td><td>0.9427</td><td>0.9154</td><td>0.4906</td></tr>
+          <tr><td>Decision Tree</td><td>0.9356</td><td>0.9121</td><td>0.5301</td></tr>
+        </tbody>
+      </table>
+      <p><strong>94% accuracy, and the models can&rsquo;t predict anything.</strong>
+         ROC-AUC sits between 0.49 and 0.55, and 0.50 is what you get by guessing. KNN
+         is below 0.50, which means on this data it is very slightly worse than a coin.</p>
+      <p>Both numbers are correct and they describe opposite things. Roughly 94% of
+         rides in the dataset complete, so a model that predicts &ldquo;completed&rdquo;
+         every single time is right 94% of the time without learning anything at all.
+         Accuracy rewards that. ROC-AUC asks whether the model can rank a cancelled ride
+         above a completed one, and the answer here is no.</p>
+      <p>If I&rsquo;d only reported accuracy, this would read as a 94% success. It
+         isn&rsquo;t. The features in this dataset do not carry the signal needed to
+         predict cancellation, and the honest conclusion is that the problem needs
+         different data &mdash; not a different classifier.</p>
+      <p>That result also matters for <a href="case-vericred.html">VeriCred</a>. Work
+         history predicts <em>earnings</em> very well and predicts <em>completion</em>
+         not at all. A scoring system built on this data should lean on the first and
+         make no claims about the second.</p>
+    </section>
+
+    <section class="reveal" id="honest-status">
+      <h2>Honest status</h2>
+      <p>This is review 1 of a capstone, so it is coursework in progress rather than a
+         finished result. The models are trained and compared but nothing here has been
+         validated outside the dataset, and it isn&rsquo;t deployed anywhere.</p>
+    </section>
+    <p class="doc__cta">
+      <a href="case-vericred.html">The related project: VeriCred</a>
+      <a href="case-studies.html">All case studies</a>
+    </p>
+  </article>
+</div>
+
+<nav class="study-next" id="studyNav" aria-label="More case studies"></nav>
+
+<footer class="foot">
+  <p>&copy; <span id="year"></span> Pranav Machireddy</p>
+  <p class="foot__links">
+    <a href="https://github.com/Pranava-M" target="_blank" rel="noopener">GitHub</a>
+    <a href="case-studies.html">All case studies</a>
+  </p>
+</footer>
+
+<script type="module" src="src/study.js"></script>
+</body>
+</html>

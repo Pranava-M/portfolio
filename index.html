@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pranav Machireddy — Software Engineering Portfolio</title>
+<meta name="description" content="Computer science student at Amrita Vishwa Vidyapeetham. Full-stack, backend, computer vision and blockchain projects, each with its code on GitHub. Seeking a software engineering internship.">
+<link rel="canonical" href="https://professionalport1.netlify.app/">
+<meta name="theme-color" content="#faf8f5">
+<meta property="og:title" content="Pranav Machireddy — Software Engineering Portfolio">
+<meta property="og:description" content="CSE student. Full-stack, backend, computer vision and blockchain projects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://professionalport1.netlify.app/">
+<meta property="og:image" content="https://professionalport1.netlify.app/public/img/p-campusmatch.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="public/font/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="public/font/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="nav" id="nav">
+  <a class="nav__mark" href="#top">
+    <span>Pranav Machireddy</span>
+    <small>Software engineering</small>
+  </a>
+  <nav aria-label="Sections">
+    <ul id="navList"></ul>
+  </nav>
+  <a class="nav__gh" href="https://github.com/Pranava-M" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub">
+    <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+  </a>
+  <a class="nav__cta" href="projects.html">All projects</a>
+  <button class="nav__burger" id="burger" aria-expanded="false" aria-label="Menu">
+    <span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ................................................ HERO -->
+  <section class="hero section" id="hero">
+    <div class="hero__text">
+      <p class="eyebrow reveal">Computer Science &middot; Amrita Vishwa Vidyapeetham &middot; 2028</p>
+      <h1 class="reveal" id="headline"></h1>
+      <p class="hero__sub reveal" id="heroSub"></p>
+      <div class="hero__cta reveal">
+        <a class="btn btn--solid" href="#work">View my work</a>
+        <a class="btn btn--ghost" href="https://github.com/Pranava-M" target="_blank" rel="noopener">GitHub profile</a>
+        <a class="btn btn--ghost" href="public/doc/resume.pdf" download>Download resume</a>
+      </div>
+      <ul class="stats reveal" id="stats"></ul>
+    </div>
+    <figure class="hero__photo reveal">
+      <img src="public/img/headshot-suit.png" alt="Pranav Machireddy" width="640" height="668">
+    </figure>
+  </section>
+
+  <!-- ................................................ ABOUT -->
+  <section class="section split" id="about">
+    <div class="reveal">
+      <p class="eyebrow">About</p>
+      <h2>Hello &mdash; I&rsquo;m Pranav</h2>
+      <p>I&rsquo;m a third-year computer science student at Amrita Vishwa Vidyapeetham,
+         and I build things that watch, sort and verify.</p>
+      <p>Most of what I make falls into one of four areas: full-stack systems with a real
+         backend and database behind them, computer vision that reads what a camera sees, blockchain used for the one property it&rsquo;s actually good at
+         &mdash; making a record hard to change quietly &mdash; agents that take a dull
+         job off someone&rsquo;s hands.</p>
+      <p>The problems I enjoy most are the ones where the interesting part is a decision
+         rather than a feature: which metric actually tells the truth, where a model
+         breaks down, how to keep three user roles apart when they all touch the same
+         records.</p>
+      <p class="about__aim"><strong>What I&rsquo;m looking for:</strong> a software
+         engineering internship where I&rsquo;d be writing real code against real users.</p>
+    </div>
+    <aside class="reveal">
+      <h3 class="side__h">Education</h3>
+      <div class="edu" id="edu"></div>
+      <h3 class="side__h">Certifications</h3>
+      <ul class="certs" id="certs"></ul>
+    </aside>
+  </section>
+
+  <!-- ................................................ WORK -->
+  <section class="section" id="work">
+    <header class="section__head reveal">
+      <p class="eyebrow">Selected work</p>
+      <h2>Six projects worth your time</h2>
+      <p class="section__lede">Chosen for what they solve rather than what they use.
+        The code for every one of them is on GitHub.</p>
+    </header>
+    <div class="grid" id="featured"></div>
+
+    <div class="archive-door reveal">
+      <div>
+        <h3>Looking for everything?</h3>
+        <p><span id="projectTotal"></span> projects in the full archive &mdash; searchable,
+           filterable by technology, and paged so it stays quick as it grows.</p>
+      </div>
+      <a class="btn btn--solid" href="projects.html">Browse all projects &rarr;</a>
+    </div>
+  </section>
+
+  <!-- ................................................ CASE STUDIES -->
+  <section class="section section--band" id="studies">
+    <header class="section__head reveal">
+      <p class="eyebrow">Written up</p>
+      <h2>Case studies</h2>
+      <p class="section__lede">A project card says what something is. These say how it was
+        decided &mdash; the fork in the road, the part that broke, what I&rsquo;d change.</p>
+    </header>
+    <ul class="study-cards" id="studyList"></ul>
+    <div class="section__more reveal">
+      <a class="link-arrow" href="case-studies.html">Search all case studies &rarr;</a>
+    </div>
+  </section>
+
+  <!-- ................................................ SKILLS -->
+  <section class="section section--band" id="skills">
+    <header class="section__head reveal">
+      <p class="eyebrow">Toolkit</p>
+      <h2>What I work with</h2>
+      <p class="section__lede">Grouped by what I use it for. Everything here has shipped
+        in at least one project on this page.</p>
+    </header>
+    <div class="skills" id="skillGrid"></div>
+  </section>
+
+  <!-- ................................................ EXPERIENCE -->
+  <section class="section" id="experience">
+    <header class="section__head reveal">
+      <p class="eyebrow">Experience</p>
+      <h2>Four internships, all dated</h2>
+      <p class="section__lede">Each one has a certificate or a public post behind it.</p>
+    </header>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <!-- ................................................ CONTACT -->
+  <section class="section section--contact" id="contact">
+    <div class="contact__grid">
+      <div class="reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>Let&rsquo;s talk about an internship</h2>
+        <p class="section__lede">I&rsquo;m looking for a software engineering internship
+          for 2026&ndash;27. If you&rsquo;re hiring, or you just want to know how
+          something here works, send me a note &mdash; I reply to all of them.</p>
+        <ul class="contact__links" id="contactLinks"></ul>
+      </div>
+      <form class="form reveal" id="contactForm" novalidate>
+        <div class="form__row">
+          <label><span>Name</span>
+            <input type="text" name="name" required autocomplete="name" placeholder="Your name"></label>
+          <label><span>Email</span>
+            <input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label>
+        </div>
+        <label><span>Message</span>
+          <textarea name="message" rows="4" required placeholder="What would you like to talk about?"></textarea></label>
+        <input type="checkbox" name="botcheck" class="form__hp" tabindex="-1" autocomplete="off">
+        <div class="form__foot">
+          <button type="submit" class="btn btn--solid" id="send">Send message</button>
+          <p class="form__status" id="status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>&copy; <span id="year"></span> Pranav Machireddy</p>
+  <p class="foot__links">
+    <a href="https://github.com/Pranava-M" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/pranav-machireddy-554163311" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:machireddy12@gmail.com">Email</a>
+    <a href="https://github.com/Pranava-M/portfolio" target="_blank" rel="noopener">Source of this site</a>
+  </p>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

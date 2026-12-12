@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusMatch — case study | Pranav Machireddy</title>
+<meta name="description" content="Ranking engineering colleges for a recruiter's hiring drive from real NIRF placement filings, and refusing to score colleges that publish no data.">
+<meta name="theme-color" content="#faf8f5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/case.css">
+</head>
+<body class="case" data-study="campusmatch">
+<div class="progress" id="progress" aria-hidden="true"><span></span></div>
+<a class="skip" href="#article">Skip to the write-up</a>
+
+<header class="nav is-stuck" id="nav">
+  <a class="nav__mark" href="index.html">
+    <span>Pranav Machireddy</span>
+    <small>Case study</small>
+  </a>
+  <nav aria-label="Pages">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="case-studies.html" aria-current="true">Case studies</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="nav__cta" href="https://github.com/Pranava-M/campusmatch" target="_blank" rel="noopener">View the code</a>
+  <button class="nav__burger" id="burger" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<header class="study-hero">
+  <div class="study-hero__inner">
+    <a class="crumb reveal" href="case-studies.html">&larr; All case studies</a>
+    <p class="eyebrow reveal">Case study &middot; 2026</p>
+    <h1 class="reveal">CampusMatch</h1>
+    <p class="study-hero__lead reveal">A company hiring twenty-five Java developers in Coimbatore
+       has to decide which colleges to visit, usually from reputation and habit. CampusMatch
+       turns that into a ranked list: type the hiring goal, and nearby colleges come back
+       ordered by how well their graduates fit the role and how competitive the offer is,
+       with every number traceable to the college's own government filing.</p>
+    <dl class="facts reveal">
+      <div><dt>Role</dt><dd>Built it end to end</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Stack</dt><dd>Java 17, Spring Boot, Spring Security, JPA, Flyway, PostgreSQL, React, TypeScript, Leaflet</dd></div>
+      <div><dt>Status</dt><dd>Runs locally; CI on every push</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="study-body">
+  <aside class="toc" aria-label="On this page">
+    <p class="toc__h">On this page</p>
+    <ol id="toc"></ol>
+  </aside>
+  <article class="doc" id="article">
+
+    <section class="reveal" id="the-problem">
+      <h2>The problem</h2>
+      <p>Campus hiring is expensive. A drive costs a team several days of travel, and the
+         decision of where to go is often made on a college's name rather than on how its
+         graduates actually placed, what they were paid, or whether the branches it teaches
+         match the role. A recruiter offering 6.5 LPA can spend a day at a campus where most
+         students already hold offers above that.</p>
+      <p>The data to make a better decision exists. Every college that takes part in the
+         National Institutional Ranking Framework publishes, for three graduating batches,
+         how many students graduated, how many were placed and the median salary. It is
+         public, but it sits in hundreds of separate PDFs.</p>
+    </section>
+
+    <section class="reveal" id="how-it-works">
+      <h2>How it works</h2>
+      <p>The recruiter states a goal in one sentence: the role, the number of openings,
+         the offer and the city with a radius. The backend finds every college in range
+         and scores each one out of 100 from five parts, and the interface shows the parts
+         so the score can be argued with rather than taken on trust.</p>
+      <ul class="doc__list">
+        <li><b>Offer fit.</b> Packages inside a college are modelled as a log-normal spread
+            around its published median, so the app can say what share of last year's
+            placed graduates were paid less than the offer.</li>
+        <li><b>Placement record.</b> The share of graduates placed, across three batches.</li>
+        <li><b>Branch fit.</b> Thirty-four roles are mapped to the branches they draw from;
+            a backend role counts CSE and IT fully and ECE in part.</li>
+        <li><b>Trend.</b> Whether medians are rising or falling.</li>
+        <li><b>Standing.</b> The college's NIRF band.</li>
+      </ul>
+      <p>Around that sit the tools a hiring team actually uses: a pipeline board that
+         follows each campus from shortlist to offers, a drive planner that orders visits
+         into the shortest loop from a base city and prices the trip, a salary benchmark,
+         and a state-by-state map of where graduates are.</p>
+    </section>
+
+    <section class="reveal" id="the-data-decision">
+      <h2>The data decision</h2>
+      <p>The obvious way to make the app look complete was to cover every college in the
+         country. India has well over ten thousand engineering and management institutes,
+         and only a small share publish placement figures in a form that can be checked.</p>
+      <p>So the data has two tiers, and the interface never blurs them. 110 colleges are
+         scored, each from its NIRF 2025 filing, with the source PDF linked. On top of
+         that, the backend imports AICTE's public list of approved institutes, more than
+         13,000 campuses, and places each one on the map at its district. Those appear as
+         grey dots and under "more campuses in range", with their programmes, but they are
+         never given a score, because there is nothing real to score them on.</p>
+      <p>That was the most important call in the project. A believable invented number is
+         worse than an honest gap: a recruiter would plan a real trip around it.</p>
+    </section>
+
+    <section class="reveal" id="engineering">
+      <h2>Engineering</h2>
+      <ul class="doc__list">
+        <li>The scoring engine is plain Java with no framework dependency, so it is unit
+            tested on its own.</li>
+        <li>Schema changes go through Flyway migrations, and Hibernate only validates the
+            schema rather than changing it, so the database never drifts from the code.</li>
+        <li>Accounts sign in with JWTs. New accounts confirm their email with a six-digit
+            code, and recruiters are verified as HR either automatically, when their work
+            email matches the company's website, or by an admin.</li>
+        <li>GitHub Actions builds and tests the backend and frontend on every push.</li>
+      </ul>
+    </section>
+
+    <section class="reveal" id="what-i-d-do-differently">
+      <h2>What I'd do differently</h2>
+      <ul class="doc__list">
+        <li>NIRF publishes one figure for the whole college, not per branch, so branch fit
+            is estimated from the role mapping rather than measured.</li>
+        <li>The package spread inside a college is modelled, not observed. Real offer-level
+            data from placement cells would replace the assumption.</li>
+        <li>District-level map positions for the AICTE list are approximate; geocoding
+            each address would place them properly.</li>
+      </ul>
+    </section>
+
+    <section class="reveal" id="honest-status">
+      <h2>Honest status</h2>
+      <p>It runs locally with continuous integration on every push, and it has not been
+         used by a real hiring team yet. The scores are only as good as the published
+         filings behind them, and the app says so on every college page.</p>
+    </section>
+    <p class="doc__cta">
+      <a href="https://github.com/Pranava-M/campusmatch" target="_blank" rel="noopener">Read the code</a>
+      <a href="case-studies.html">All case studies</a>
+    </p>
+  </article>
+</div>
+
+<nav class="study-next" id="studyNav" aria-label="More case studies"></nav>
+
+<footer class="foot">
+  <p>&copy; <span id="year"></span> Pranav Machireddy</p>
+  <p class="foot__links">
+    <a href="https://github.com/Pranava-M" target="_blank" rel="noopener">GitHub</a>
+    <a href="case-studies.html">All case studies</a>
+  </p>
+</footer>
+
+<script type="module" src="src/study.js"></script>
+</body>
+</html>

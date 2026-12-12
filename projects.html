@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All projects | Pranav Machireddy</title>
+<meta name="description" content="Every project Pranav Machireddy has built — searchable and filterable by technology.">
+<meta name="theme-color" content="#faf8f5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+
+<header class="nav is-stuck" id="nav">
+  <a class="nav__mark" href="index.html">
+    <span>Pranav Machireddy</span>
+    <small>Project archive</small>
+  </a>
+  <nav aria-label="Pages">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html" aria-current="true">Projects</a></li>
+      <li><a href="case-studies.html">Case studies</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="nav__cta" href="public/doc/resume.pdf" download>Resume</a>
+  <button class="nav__burger" id="burger" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<main class="section archive">
+  <header class="section__head reveal">
+    <p class="eyebrow">Archive</p>
+    <h1 class="page-title">All projects</h1>
+    <p class="section__lede">Everything I&rsquo;ve built, newest first. Search by name or
+      technology, or narrow it down with the filters.</p>
+  </header>
+
+  <div class="toolbar reveal">
+    <label class="search">
+      <span class="visually-hidden">Search projects</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+      <input id="q" type="search" placeholder="Search projects, e.g. React or blockchain"
+             autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+    </label>
+    <div class="filters" id="filters" role="group" aria-label="Filter by technology"></div>
+  </div>
+
+  <p class="result-count" id="count" aria-live="polite"></p>
+  <ul class="grid grid--archive" id="results"></ul>
+  <p class="empty" id="empty" hidden>
+    Nothing matches that. <button type="button" class="link-btn" id="clear">Clear the search</button>
+  </p>
+  <nav class="pager" id="pager" aria-label="Pages of results"></nav>
+</main>
+
+<footer class="foot">
+  <p>&copy; <span id="year"></span> Pranav Machireddy</p>
+  <p class="foot__links">
+    <a href="https://github.com/Pranava-M" target="_blank" rel="noopener">GitHub</a>
+    <a href="index.html">Back to the portfolio</a>
+  </p>
+</footer>
+
+<script type="module" src="src/archive.js"></script>
+</body>
+</html>

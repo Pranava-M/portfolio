@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case studies | Pranav Machireddy</title>
+<meta name="description" content="Longer write-ups of four projects — the decisions, what broke, and what I'd do differently.">
+<meta name="theme-color" content="#faf8f5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<a class="skip" href="#studyGrid">Skip to case studies</a>
+
+<header class="nav is-stuck" id="nav">
+  <a class="nav__mark" href="index.html">
+    <span>Pranav Machireddy</span>
+    <small>Case studies</small>
+  </a>
+  <nav aria-label="Pages">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="case-studies.html" aria-current="true">Case studies</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="nav__cta" href="public/doc/resume.pdf" download>Resume</a>
+  <button class="nav__burger" id="burger" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<main class="section">
+  <header class="section__head reveal">
+    <p class="eyebrow">Written up</p>
+    <h1 class="page-title">Case studies</h1>
+    <p class="section__lede">A project card tells you what something is. These tell you how
+      it was decided &mdash; the fork in the road, the part that broke, and what I&rsquo;d
+      do differently now.</p>
+  </header>
+
+  <div class="toolbar toolbar--narrow reveal">
+    <label class="search">
+      <span class="visually-hidden">Search case studies</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+      <input id="q" type="search" placeholder="Search, e.g. blockchain or Java"
+             autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+    </label>
+  </div>
+
+  <p class="result-count" id="count" aria-live="polite"></p>
+  <ul class="study-cards study-cards--index" id="studyGrid"></ul>
+  <p class="empty" id="empty" hidden>
+    No case study matches that. <button type="button" class="link-btn" id="clear">Clear the search</button>
+  </p>
+</main>
+
+<footer class="foot">
+  <p>&copy; <span id="year"></span> Pranav Machireddy</p>
+  <p class="foot__links">
+    <a href="https://github.com/Pranava-M" target="_blank" rel="noopener">GitHub</a>
+    <a href="index.html">Back to the portfolio</a>
+  </p>
+</footer>
+
+<script type="module">
+  import { STUDIES } from './src/data.js';
+  import { esc, reveal, navMenu } from './src/shared.js';
+
+  const q = document.getElementById('q'),
+        grid = document.getElementById('studyGrid'),
+        count = document.getElementById('count'),
+        empty = document.getElementById('empty');
+  document.getElementById('year').textContent = new Date().getFullYear();
+  navMenu();
+
+  function render() {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = STUDIES.filter(s => {
+      const hay = `${s.name} ${s.hook} ${s.body} ${s.meta.join(' ')}`.toLowerCase();
+      return words.every(w => hay.includes(w));
+    });
+    grid.innerHTML = hits.map((s, i) => `
+      <li class="pop" style="animation-delay:${i * 60}ms">
+        <a class="study-card" href="${esc(s.href)}">
+          <span class="study-card__num">0${STUDIES.indexOf(s) + 1}</span>
+          <span class="study-card__hook">${esc(s.hook)}</span>
+          <h2>${esc(s.name)}</h2>
+          <p>${esc(s.body)}</p>
+          <span class="study-card__foot">
+            <span>${s.meta.map(esc).join(' \u00b7 ')}</span>
+            <span>${esc(s.read)} read</span>
+          </span>
+          <span class="study-card__go" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>`).join('');
+    empty.hidden = hits.length > 0;
+    count.textContent = words.length
+      ? `${hits.length} of ${STUDIES.length} case studies`
+      : `${STUDIES.length} case studies`;
+  }
+
+  q.addEventListener('input', render);
+  document.getElementById('clear').addEventListener('click', () => { q.value = ''; render(); q.focus(); });
+  addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+  });
+  render();
+  reveal();
+</script>
+</body>
+</html>

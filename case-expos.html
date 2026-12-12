@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXPOS-NITC — case study | Pranav Machireddy</title>
+<meta name="description" content="Building an operating system one stage at a time on the XSM machine, and what breaks when you get the bootstrap loader wrong.">
+<meta name="theme-color" content="#faf8f5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/case.css">
+</head>
+<body class="case" data-study="expos">
+<div class="progress" id="progress" aria-hidden="true"><span></span></div>
+<a class="skip" href="#article">Skip to the write-up</a>
+
+<header class="nav is-stuck" id="nav">
+  <a class="nav__mark" href="index.html">
+    <span>Pranav Machireddy</span>
+    <small>Case study</small>
+  </a>
+  <nav aria-label="Pages">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="case-studies.html" aria-current="true">Case studies</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="nav__cta" href="https://github.com/Pranava-M/EXPOS-NITC" target="_blank" rel="noopener">View the code</a>
+  <button class="nav__burger" id="burger" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<header class="study-hero">
+  <div class="study-hero__inner">
+    <a class="crumb reveal" href="case-studies.html">&larr; All case studies</a>
+    <p class="eyebrow reveal">Case study &middot; 2026</p>
+    <h1 class="reveal">EXPOS-NITC</h1>
+    <p class="study-hero__lead reveal">You can read about how an operating system boots and still not
+       know how one boots. I built EXPOS to find out from the other side &mdash; by
+       implementing the filesystem, the bootstrap loader, executable handling,
+       interrupts and the kernel stack, on the XSM machine, until something actually
+       ran.</p>
+    <dl class="facts reveal">
+      <div><dt>Role</dt><dd>Built it end to end</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Stack</dt><dd>SPL, XSM machine, kernel programming</dd></div>
+      <div><dt>Status</dt><dd>Academic case study &mdash; runs, not deployed</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="study-body">
+  <aside class="toc" aria-label="On this page">
+    <p class="toc__h">On this page</p>
+    <ol id="toc"></ol>
+  </aside>
+  <article class="doc" id="article">
+
+
+    <section class="reveal" id="the-problem">
+      <h2>The problem</h2>
+      <p>Operating systems are taught as diagrams. You learn that a bootstrap loader
+         reads a program into memory, that interrupts hand control to the kernel, that
+         a filesystem is a structure on a disk. All of that can be true in your head
+         and still leave you unable to say what actually happens, in order, when a
+         machine turns on.</p>
+      <p>This was the attempt to close that gap by writing the thing rather than
+         describing it.</p>
+    </section>
+
+    <section class="reveal" id="the-decision-stages-not-one-os">
+      <h2>The decision: stages, not one OS</h2>
+      <p>The main choice was to build it <em>stage by stage</em> instead of attempting
+         a complete operating system in one go. Each stage adds one component and gets
+         tested before the next one goes on top.</p>
+      <p>The reason that mattered is layering. At this level every piece depends on the
+         one below it, so if you write it all at once and it doesn&rsquo;t boot, you
+         have no way to know which layer is wrong. Building upward means the layer
+         underneath is already known to work, so a new failure has one likely cause
+         rather than six.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 860 230" role="img" aria-labelledby="dT">
+          <title id="dT">Each stage builds on the one before: filesystem, then
+            bootstrap loader, then executable loading, then interrupts and the kernel
+            stack, then console output.</title>
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6"
+                    markerHeight="6" orient="auto">
+              <path d="M0 0 L10 5 L0 10 z" fill="#b4471f"/>
+            </marker>
+          </defs>
+          <g font-family="'Space Grotesk',sans-serif" font-size="11.5" fill="#15171b">
+            <rect x="8"   y="80" width="140" height="62" rx="2" fill="#ffffff" stroke="#cfc5b8"/>
+            <text x="24" y="105">Filesystem</text>
+            <text x="24" y="124" fill="#5f6672" font-size="10">disk structure</text>
+
+            <rect x="184" y="80" width="140" height="62" rx="2" fill="#ffffff" stroke="#cfc5b8"/>
+            <text x="200" y="105">Bootstrap</text>
+            <text x="200" y="124" fill="#5f6672" font-size="10">loads the kernel</text>
+
+            <rect x="360" y="80" width="140" height="62" rx="2" fill="#ffffff" stroke="#b4471f"/>
+            <text x="376" y="105">Executables</text>
+            <text x="376" y="124" fill="#5f6672" font-size="10">load and run</text>
+
+            <rect x="536" y="80" width="140" height="62" rx="2" fill="#ffffff" stroke="#cfc5b8"/>
+            <text x="552" y="105">Interrupts</text>
+            <text x="552" y="124" fill="#5f6672" font-size="10">kernel stack</text>
+
+            <rect x="712" y="80" width="140" height="62" rx="2" fill="#ffffff" stroke="#2f6f8f"/>
+            <text x="728" y="105">Console</text>
+            <text x="728" y="124" fill="#5f6672" font-size="10">output</text>
+
+            <line x1="150" y1="111" x2="180" y2="111" stroke="#b4471f" marker-end="url(#ar)"/>
+            <line x1="326" y1="111" x2="356" y2="111" stroke="#b4471f" marker-end="url(#ar)"/>
+            <line x1="502" y1="111" x2="532" y2="111" stroke="#b4471f" marker-end="url(#ar)"/>
+            <line x1="678" y1="111" x2="708" y2="111" stroke="#b4471f" marker-end="url(#ar)"/>
+            <text x="8" y="182" fill="#5f6672" font-size="10.5">each stage tested before the next is added</text>
+          </g>
+        </svg>
+        <figcaption>Five stages, each depending on the one before it.</figcaption>
+      </figure>
+    </section>
+
+    <section class="reveal" id="what-took-longest">
+      <h2>What took longest</h2>
+      <p>Debugging the interaction between the bootstrap loader, the filesystem,
+         executable loading and kernel execution. At this level a small error stops the
+         system booting or executing at all &mdash; there&rsquo;s no partial failure,
+         no error message, no stack trace. It either runs or it doesn&rsquo;t, and the
+         difference between those two states can be one wrong value.</p>
+      <p>That is also the part that taught the most. Higher up the stack a bug usually
+         announces itself. Down here you have to reason about what <em>should</em> be
+         in memory and compare it against what is.</p>
+    </section>
+
+    <section class="reveal" id="what-id-do-differently">
+      <h2>What I&rsquo;d do differently</h2>
+      <ul class="doc__list">
+        <li>Document the architecture and the execution flow properly, rather than
+            leaving it in the code and in my head.</li>
+        <li>Draw the bootloader &rarr; kernel &rarr; user program &rarr; interrupt flow
+            as a diagram. If it had existed while I was debugging, it would have saved
+            hours.</li>
+        <li>Add systematic testing and debugging checkpoints at each stage, so a
+            failure points at a stage instead of at the whole system.</li>
+      </ul>
+    </section>
+
+    <section class="reveal" id="honest-status">
+      <h2>Honest status</h2>
+      <p>Just me. It was built as an academic operating systems case study, not as a
+         deployed OS, and it has no users beyond myself. What it demonstrates is
+         understanding of the layers, not a product.</p>
+    </section>
+    <p class="doc__cta">
+      <a href="https://github.com/Pranava-M/EXPOS-NITC" target="_blank" rel="noopener">Read the code</a>
+      <a href="case-studies.html">All case studies</a>
+    </p>
+  </article>
+</div>
+
+<nav class="study-next" id="studyNav" aria-label="More case studies"></nav>
+
+<footer class="foot">
+  <p>&copy; <span id="year"></span> Pranav Machireddy</p>
+  <p class="foot__links">
+    <a href="https://github.com/Pranava-M" target="_blank" rel="noopener">GitHub</a>
+    <a href="case-studies.html">All case studies</a>
+  </p>
+</footer>
+
+<script type="module" src="src/study.js"></script>
+</body>
+</html>

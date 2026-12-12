@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriCred — case study | Pranav Machireddy</title>
+<meta name="description" content="Scoring gig workers for credit when they have no formal credit history, and writing the decision somewhere it can't be quietly changed.">
+<meta name="theme-color" content="#faf8f5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/case.css">
+</head>
+<body class="case" data-study="vericred">
+<div class="progress" id="progress" aria-hidden="true"><span></span></div>
+<a class="skip" href="#article">Skip to the write-up</a>
+
+<header class="nav is-stuck" id="nav">
+  <a class="nav__mark" href="index.html">
+    <span>Pranav Machireddy</span>
+    <small>Case study</small>
+  </a>
+  <nav aria-label="Pages">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="case-studies.html" aria-current="true">Case studies</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="nav__cta" href="https://github.com/Pranava-M/VeriCred" target="_blank" rel="noopener">View the code</a>
+  <button class="nav__burger" id="burger" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<header class="study-hero">
+  <div class="study-hero__inner">
+    <a class="crumb reveal" href="case-studies.html">&larr; All case studies</a>
+    <p class="eyebrow reveal">Case study &middot; 2026</p>
+    <h1 class="reveal">VeriCred</h1>
+    <p class="study-hero__lead reveal">Gig workers do reliable, verifiable work and still get read as
+       high-risk by lenders, because the thing that decides their score &mdash; formal
+       credit history &mdash; is the one thing the job doesn't generate. VeriCred scores
+       them on their platform work instead, and writes each decision somewhere it can't
+       be quietly rewritten afterwards.</p>
+    <dl class="facts reveal">
+      <div><dt>Role</dt><dd>Built it end to end</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Stack</dt><dd>Python, Flask, Solidity, Polygon, Web3.py, Chart.js</dd></div>
+      <div><dt>Status</dt><dd>Runs locally; contract deployed to Polygon</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="study-body">
+  <aside class="toc" aria-label="On this page">
+    <p class="toc__h">On this page</p>
+    <ol id="toc"></ol>
+  </aside>
+  <article class="doc" id="article">
+
+
+    <section class="reveal" id="the-problem">
+      <h2>The problem</h2>
+      <p>A delivery rider with four years on the platform, a steady completion rate and
+         predictable weekly earnings will often score in the 400s or low 500s on CIBIL.
+         Not because the work is unreliable, but because informal work leaves almost no
+         formal credit trail: no salary slips, no long loan history, no employer on
+         record. The score isn't measuring their reliability. It's measuring the absence
+         of paperwork.</p>
+      <p>The data that <em>would</em> show reliability already exists &mdash; it sits in
+         the platform's records. Jobs completed, hours worked, cancellations, ratings,
+         how long they've been active. The question was whether that could be used as
+         the signal instead.</p>
+    </section>
+
+    <section class="reveal" id="how-it-works">
+      <h2>How it works</h2>
+      <p>The system has three parts: a scoring layer that reads work history, a portal
+         where a loan officer reviews the result, and a contract that records what was
+         decided.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 860 300" role="img" aria-labelledby="dTitle">
+          <title id="dTitle">Work history feeds a weighted score, which a loan officer
+            reviews in a Flask portal, and the decision is hash-chained onto Polygon.</title>
+          <defs>
+            <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6"
+                    markerHeight="6" orient="auto">
+              <path d="M0 0 L10 5 L0 10 z" fill="#b4471f"/>
+            </marker>
+          </defs>
+          <g font-family="'Space Grotesk',sans-serif" font-size="12" fill="#15171b">
+            <rect x="10" y="105" width="150" height="72" rx="2" fill="#ffffff" stroke="#cfc5b8"/>
+            <text x="26" y="132">Work history</text>
+            <text x="26" y="152" fill="#5f6672" font-size="10.5">CSV: jobs, hours,</text>
+            <text x="26" y="166" fill="#5f6672" font-size="10.5">ratings, tenure</text>
+
+            <rect x="230" y="105" width="160" height="72" rx="2" fill="#ffffff" stroke="#b4471f"/>
+            <text x="248" y="132">Scoring engine</text>
+            <text x="248" y="152" fill="#5f6672" font-size="10.5">weighted features</text>
+            <text x="248" y="166" fill="#5f6672" font-size="10.5">&rarr; risk meter /100</text>
+
+            <rect x="460" y="105" width="160" height="72" rx="2" fill="#ffffff" stroke="#cfc5b8"/>
+            <text x="478" y="132">Officer portal</text>
+            <text x="478" y="152" fill="#5f6672" font-size="10.5">Flask + Chart.js</text>
+            <text x="478" y="166" fill="#5f6672" font-size="10.5">approve / decline</text>
+
+            <rect x="690" y="105" width="158" height="72" rx="2" fill="#ffffff" stroke="#2f6f8f"/>
+            <text x="708" y="132">Polygon</text>
+            <text x="708" y="152" fill="#5f6672" font-size="10.5">SHA-256 chain,</text>
+            <text x="708" y="166" fill="#5f6672" font-size="10.5">Merkle proofs</text>
+
+            <line x1="162" y1="141" x2="226" y2="141" stroke="#b4471f" marker-end="url(#a)"/>
+            <line x1="392" y1="141" x2="456" y2="141" stroke="#b4471f" marker-end="url(#a)"/>
+            <line x1="622" y1="141" x2="686" y2="141" stroke="#b4471f" marker-end="url(#a)"/>
+            <text x="700" y="215" fill="#5f6672" font-size="10.5">verifiable on PolygonScan</text>
+            <line x1="769" y1="181" x2="769" y2="203" stroke="#2f6f8f" marker-end="url(#a)"/>
+          </g>
+        </svg>
+        <figcaption>Work history in, a reviewed decision out, and a record of it that
+          outlives the reviewer.</figcaption>
+      </figure>
+
+      <h3>Scoring</h3>
+      <p>Rather than a black-box model, the score is a weighted sum over features taken
+         from the work history. That was deliberate: a lender has to be able to say
+         <em>why</em> someone was declined, and a model that can't be explained is a
+         model that can't be defended. The portal shows the risk meter alongside the
+         CIBIL score, so the gap between the two is visible rather than hidden.</p>
+
+      <h3>Why anything on a blockchain at all</h3>
+      <p>This is the part worth being careful about, because "add blockchain" is usually
+         a bad answer. The specific property being used here is tamper-evidence, not
+         decentralisation: once a decision is hash-chained, altering an earlier record
+         breaks every hash after it, and that break is detectable by anyone. Each
+         decision is SHA-256 hash-chained with Merkle proofs so a single record can be
+         verified without republishing the whole set, and it's independently checkable
+         on PolygonScan &mdash; including by the applicant, who otherwise has to take
+         the lender's word for it.</p>
+    </section>
+
+    <section class="reveal" id="what-i-d-do-differently">
+      <h2>What I'd do differently</h2>
+      <p>Looking back at it with more experience, these are the things I would change:</p>
+      <ul class="doc__list">
+        <li>Worker data is read from CSV files. A real deployment needs a database with
+            proper access control &mdash; this data is sensitive.</li>
+        <li>The weights in the scoring engine were chosen by hand. They should be
+            validated against actual repayment outcomes, which requires data I don't have.</li>
+        <li>There's no audit of who reviewed what. The blockchain records the decision
+            but not the reviewer.</li>
+        <li>It has never been tested with a real lender or a real gig worker.</li>
+      </ul>
+    </section>
+
+    <section class="reveal" id="honest-status">
+      <h2>Honest status</h2>
+      <p>It runs locally and the contract is deployed, but it has no users and has not
+         been validated against real repayment data. The scoring approach is a
+         reasonable hypothesis, not a proven one. Calling it anything more than that
+         would be overstating it.</p>
+    </section>
+    <p class="doc__cta">
+      <a href="https://github.com/Pranava-M/VeriCred" target="_blank" rel="noopener">Read the code</a>
+      <a href="case-studies.html">All case studies</a>
+    </p>
+  </article>
+</div>
+
+<nav class="study-next" id="studyNav" aria-label="More case studies"></nav>
+
+<footer class="foot">
+  <p>&copy; <span id="year"></span> Pranav Machireddy</p>
+  <p class="foot__links">
+    <a href="https://github.com/Pranava-M" target="_blank" rel="noopener">GitHub</a>
+    <a href="case-studies.html">All case studies</a>
+  </p>
+</footer>
+
+<script type="module" src="src/study.js"></script>
+</body>
+</html>
