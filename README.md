@@ -64,6 +64,19 @@ enters the view, and cards lift slightly on hover. No parallax, no
 background video, nothing that moves while you're trying to read. All of it
 is disabled automatically under `prefers-reduced-motion`.
 
+## Checking the site
+
+```bash
+pip install playwright && playwright install chromium
+python tests/check_site.py
+```
+
+This confirms every local link and image points at a real file, then opens each page in
+Chromium at desktop and phone width and fails on JavaScript errors, missing files or a page
+that scrolls sideways. Outside requests (the GitHub API, the contact form) are blocked while it
+runs, so it also shows the site still works when those are down. GitHub Actions runs it on every
+push and pull request.
+
 ## Deploying
 
 The canonical URL and social-preview tags in `index.html` point at
